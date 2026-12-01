@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgSpaceDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712" />
+      <stop offset="50%" stop-color="#0A101F" />
+      <stop offset="100%" stop-color="#050B18" />
+    </linearGradient>
+
+    <linearGradient id="hrmsTopDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="40%" stop-color="#10B981" />
+      <stop offset="75%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <linearGradient id="centerBusDark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15" />
+      <stop offset="25%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#10B981" />
+      <stop offset="75%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.15" />
+    </linearGradient>
+
+    <linearGradient id="scanLaserDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="sparkFillDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="ambientGlowDark" cx="50%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#030712" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="microGridDark" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.6" opacity="0.55" />
+      <circle cx="32" cy="32" r="0.9" fill="#334155" />
+    </pattern>
+
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { r: 4.5; opacity: 0.65; }
+      50%      { r: 6.5; opacity: 1; }
+    }
+    @keyframes laserSweep {
+      0%   { transform: translateY(0px); opacity: 0.2; }
+      50%  { transform: translateY(68px); opacity: 1; }
+      100% { transform: translateY(0px); opacity: 0.2; }
+    }
+    @keyframes scoreArc {
+      0%   { stroke-dashoffset: 138; }
+      60%  { stroke-dashoffset: 14; }
+      100% { stroke-dashoffset: 14; }
+    }
+    @keyframes packetFlow {
+      0%   { stroke-dashoffset: 120; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes sparkDraw {
+      0%   { stroke-dashoffset: 200; }
+      100% { stroke-dashoffset: 0; }
+    }
+    /* Center Animations */
+    @keyframes centerAurora {
+      0%, 100% { opacity: 0.55; transform: scale(0.96); }
+      50%      { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes busStream {
+      0%   { stroke-dashoffset: 560; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes dataPacketTravel {
+      0%   { transform: translateX(-270px); opacity: 0; }
+      12%  { opacity: 1; }
+      88%  { opacity: 1; }
+      100% { transform: translateX(270px); opacity: 0; }
+    }
+    @keyframes chipPulse {
+      0%, 100% { stroke: #334155; }
+      50%      { stroke: #38BDF8; }
+    }
+    .status-pulse { animation: pulseDot 2.6s ease-in-out infinite; }
+    .pdf-scanner { animation: laserSweep 3.2s ease-in-out infinite; }
+    .ats-ring { stroke-dasharray: 138; animation: scoreArc 4s ease-out infinite; }
+    .rbac-wire { stroke-dasharray: 6 4; animation: packetFlow 3s linear infinite; }
+    .kpi-line { stroke-dasharray: 200; animation: sparkDraw 3.8s ease-out infinite; }
+    .center-glow { transform-origin: 600px 135px; animation: centerAurora 4.5s ease-in-out infinite; }
+    .center-bus-flow { stroke-dasharray: 14 8; animation: busStream 6s linear infinite; }
+    .bus-packet-1 { animation: dataPacketTravel 3.4s ease-in-out infinite; }
+    .bus-packet-2 { animation: dataPacketTravel 3.4s ease-in-out 1.7s infinite; }
+    .chip-1 { animation: chipPulse 4s ease-in-out 0s infinite; }
+    .chip-2 { animation: chipPulse 4s ease-in-out 1s infinite; }
+    .chip-3 { animation: chipPulse 4s ease-in-out 2s infinite; }
+    .chip-4 { animation: chipPulse 4s ease-in-out 3s infinite; }
+  </style>
+
+  
+  <rect width="1200" height="320" rx="16" fill="url(#bgSpaceDark)" />
+  <rect width="1200" height="320" rx="16" fill="url(#microGridDark)" />
+  <rect class="center-glow" width="1200" height="320" rx="16" fill="url(#ambientGlowDark)" />
+  <rect width="1200" height="320" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#hrmsTopDark)" />
+
+  
+  
+  
+  <g transform="translate(24, 30)">
+    <rect x="0" y="0" width="220" height="260" rx="12" fill="#090F1E" fill-opacity="0.85" stroke="#1E293B" stroke-width="1.2" />
+    <text x="16" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">HEURISTIC ATS ENGINE</text>
+    <line x1="0" y1="36" x2="220" y2="36" stroke="#1E293B" stroke-width="1" />
+
+    
+    <g transform="translate(22, 54)">
+      <rect x="0" y="0" width="68" height="86" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#38BDF8">CV.PDF</text>
+      <line x1="10" y1="28" x2="56" y2="28" stroke="#334155" stroke-width="2" />
+      <line x1="10" y1="39" x2="48" y2="39" stroke="#334155" stroke-width="2" />
+      <line x1="10" y1="50" x2="54" y2="50" stroke="#10B981" stroke-width="2" />
+      <line x1="10" y1="61" x2="42" y2="61" stroke="#334155" stroke-width="2" />
+      <line x1="10" y1="72" x2="52" y2="72" stroke="#8B5CF6" stroke-width="2" />
+
+      <rect class="pdf-scanner" x="2" y="8" width="64" height="6" fill="url(#scanLaserDark)" filter="url(#neonGlow)" />
+    </g>
+
+    <line class="rbac-wire" x1="94" y1="97" x2="122" y2="97" stroke="#38BDF8" stroke-width="1.5" />
+
+    
+    <g transform="translate(158, 97)">
+      <circle cx="0" cy="0" r="22" fill="#0F172A" stroke="#1E293B" stroke-width="4" />
+      <circle class="ats-ring" cx="0" cy="0" r="22" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" transform="rotate(-90)" filter="url(#neonGlow)" />
+      <text x="0" y="4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#F8FAFC">94%</text>
+      <text x="0" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#10B981">SHORTLIST</text>
+    </g>
+
+    
+    <g transform="translate(22, 154)" font-family="ui-monospace, monospace" font-size="9" font-weight="700">
+      <rect x="0" y="0" width="52" height="20" rx="4" fill="#0F172A" stroke="#0284C7" />
+      <text x="26" y="13" text-anchor="middle" fill="#38BDF8">JAVA</text>
+
+      <rect x="58" y="0" width="58" height="20" rx="4" fill="#0F172A" stroke="#10B981" />
+      <text x="87" y="13" text-anchor="middle" fill="#34D399">SPRING</text>
+
+      <rect x="122" y="0" width="54" height="20" rx="4" fill="#0F172A" stroke="#8B5CF6" />
+      <text x="149" y="13" text-anchor="middle" fill="#A78BFA">OFFER</text>
+    </g>
+
+    
+    <rect x="14" y="192" width="192" height="52" rx="8" fill="#050914" stroke="#1E293B" />
+    <text x="26" y="213" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#38BDF8">LIFECYCLE PIPELINE</text>
+    <text x="26" y="232" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">ATS → Offer → Onboarding</text>
+  </g>
+
+  
+  
+  
+  <g transform="translate(600, 0)">
+    <g transform="translate(-215, 34)">
+      <rect x="0" y="0" width="430" height="28" rx="14" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.2" />
+      <circle class="status-pulse" cx="20" cy="14" r="4.5" fill="#10B981" />
+      <text x="224" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#C4B5FD" letter-spacing="1.2">ENTERPRISE HRMS · XERJ CORPUS INDEXED</text>
+    </g>
+
+    <text x="0" y="106" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">
+      Employee Management
+    </text>
+    <text x="0" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#10B981" letter-spacing="-0.4">
+      Modular Workforce &amp; HR Control Plane
+    </text>
+
+    <text x="0" y="174" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#94A3B8">
+      Heuristic ATS, RBAC Governance, Attendance, Payroll &amp; Performance Cycles
+    </text>
+
+    
+    <line x1="-280" y1="200" x2="280" y2="200" stroke="#1E293B" stroke-width="1.5" />
+    <line class="center-bus-flow" x1="-280" y1="200" x2="280" y2="200" stroke="url(#centerBusDark)" stroke-width="2" />
+    
+    <circle cx="-280" cy="200" r="3" fill="#38BDF8" />
+    <circle class="status-pulse" cx="0" cy="200" r="4.5" fill="#10B981" filter="url(#neonGlow)" />
+    <circle cx="280" cy="200" r="3" fill="#8B5CF6" />
+    
+    <circle class="bus-packet-1" cx="0" cy="200" r="3.5" fill="#38BDF8" filter="url(#neonGlow)" />
+    <circle class="bus-packet-2" cx="0" cy="200" r="3.5" fill="#F59E0B" filter="url(#neonGlow)" />
+
+    
+    <g transform="translate(-310, 224)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect class="chip-1" x="0" y="0" width="145" height="30" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+      <text x="72" y="19" text-anchor="middle" fill="#38BDF8">Spring Boot</text>
+
+      <rect class="chip-2" x="155" y="0" width="150" height="30" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+      <text x="230" y="19" text-anchor="middle" fill="#10B981">Spring Security</text>
+
+      <rect class="chip-3" x="315" y="0" width="145" height="30" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+      <text x="387" y="19" text-anchor="middle" fill="#60A5FA">PostgreSQL Neon</text>
+
+      <rect class="chip-4" x="470" y="0" width="150" height="30" rx="6" fill="#0F172A" stroke="#334155" stroke-width="1.2" />
+      <text x="545" y="19" text-anchor="middle" fill="#A78BFA">OpenAPI + Docker</text>
+    </g>
+  </g>
+
+  
+  
+  
+  <g transform="translate(956, 30)">
+    <rect x="0" y="0" width="220" height="260" rx="12" fill="#090F1E" fill-opacity="0.85" stroke="#1E293B" stroke-width="1.2" />
+    <text x="16" y="24" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">RBAC &amp; PAYROLL TELEMETRY</text>
+    <line x1="0" y1="36" x2="220" y2="36" stroke="#1E293B" stroke-width="1" />
+
+    <g transform="translate(18, 48)" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">
+      <rect x="0" y="0" width="56" height="24" rx="5" fill="#0F172A" stroke="#0284C7" />
+      <text x="28" y="15" text-anchor="middle" fill="#38BDF8">ADMIN</text>
+
+      <rect x="64" y="0" width="56" height="24" rx="5" fill="#0F172A" stroke="#10B981" />
+      <text x="92" y="15" text-anchor="middle" fill="#34D399">HR</text>
+
+      <rect x="128" y="0" width="56" height="24" rx="5" fill="#0F172A" stroke="#8B5CF6" />
+      <text x="156" y="15" text-anchor="middle" fill="#A78BFA">EMP</text>
+    </g>
+
+    <g transform="translate(22, 88)">
+      <rect x="0" y="0" width="176" height="86" rx="8" fill="#050914" stroke="#1E293B" />
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" fill="#64748B">PAYROLL &amp; ATTENDANCE</text>
+
+      <polygon points="10,72 44,62 78,66 112,46 146,38 166,26 166,76 10,76" fill="url(#sparkFillDark)" />
+      <polyline class="kpi-line" points="10,72 44,62 78,66 112,46 146,38 166,26" fill="none" stroke="#10B981" stroke-width="2.2" filter="url(#neonGlow)" />
+      <circle class="status-pulse" cx="166" cy="26" r="4" fill="#10B981" />
+    </g>
+
+    <rect x="14" y="192" width="192" height="52" rx="8" fill="#050914" stroke="#1E293B" />
+    <text x="26" y="213" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#A78BFA">24H HASHED OTP SETUP</text>
+    <text x="26" y="232" font-family="ui-monospace, monospace" font-size="10" fill="#94A3B8">BCrypt · CSRF · Swagger</text>
+  </g>
+</svg>

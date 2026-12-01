@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 36" width="100%" height="36">
+  <style>
+    .line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      fill: #0284C7;
+      opacity: 0;
+      animation: cycleText 12s infinite;
+    }
+    .l1 { animation-delay: 0s; }
+    .l2 { animation-delay: 3s; }
+    .l3 { animation-delay: 6s; }
+    .l4 { animation-delay: 9s; }
+    @keyframes cycleText {
+      0%   { opacity: 0; transform: translateY(6px); }
+      5%   { opacity: 1; transform: translateY(0px); }
+      22%  { opacity: 1; transform: translateY(0px); }
+      27%  { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 0; }
+    }
+  </style>
+  <text x="440" y="23" text-anchor="middle" class="line l1">End-to-End HRMS Lifecycle · Recruitment, Onboarding, Attendance, Payroll &amp; Reviews</text>
+  <text x="440" y="23" text-anchor="middle" class="line l2">Heuristic PDF Resume Parsing, Skill-Gap Scoring &amp; Automated Offer Letter PDFs</text>
+  <text x="440" y="23" text-anchor="middle" class="line l3">Role-Based Access Control (Admin · HR · Employee) &amp; 24h Hashed OTP Onboarding</text>
+  <text x="440" y="23" text-anchor="middle" class="line l4">Selected for XERJ Corpus Hub · OpenAPI 3 / Swagger UI · Multi-Stage Docker</text>
+</svg>
